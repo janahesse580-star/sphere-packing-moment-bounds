@@ -1,0 +1,1013 @@
+% This standalone preprint is released under CC BY 4.0.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,xcolor,fancyhdr}
+\usepackage{microtype}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{ink}{RGB}{19,44,66}
+\definecolor{accent}{RGB}{0,95,104}
+\hypersetup{pdftitle={Exponential lower bounds on multipoint and Lasserre relaxations for Euclidean sphere packing},pdfauthor={janahesse580},
+  pdfsubject={Research preprint, version 1.0.0. Not peer reviewed.},
+  colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent}
+\urlstyle{same}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\headrulewidth}{.25pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Multipoint and Lasserre bounds for sphere packing}
+\fancyhead[R]{\small\color{ink}janahesse580}
+\fancyfoot[C]{\small\thepage}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint \quad v1.0.0 \quad 2026}
+\fancyfoot[R]{\footnotesize\color{ink}CC BY 4.0 \qquad \thepage}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\MP}{\mathcal{P}}
+\newcommand{\LA}{\mathcal{L}}
+\newcommand{\BB}{\mathcal{B}}
+\newcommand{\ev}{\mathcal{E}}
+\newcommand{\mm}{\mathsf{M}}
+\newcommand{\ssq}{\mathcal{Q}}
+\newcommand{\va}{\varnothing}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\id}{\mathrm{Id}}
+\begin{document}
+\thispagestyle{opening}
+\noindent{\sffamily\small\color{accent} RESEARCH PREPRINT \quad / \quad DISCRETE GEOMETRY
+\hfill \textbf{v1.0.0}}\par
+\vspace{4pt}
+\hrule height .55pt
+\vspace{14pt}
+{\raggedright\color{ink}\fontsize{21}{25}\selectfont\bfseries
+Exponential lower bounds on multipoint\\ and Lasserre relaxations for Euclidean\\ sphere packing\par}
+\vspace{10pt}
+\noindent{\large janahesse580}\hfill{\small December 2026}\par
+\vspace{13pt}
+\noindent{\sffamily\bfseries\small\color{accent} ABSTRACT}\par
+\smallskip
+\begingroup\small\noindent
+We construct positive correlation measures that give lower bounds on two
+upper-bound programs for packing equal balls in $\R^n$. For the $k$-point
+bound of Cohn, de Laat and Salmon we obtain
+$2^{-n}\exp((1-\log 2)n/2)/(24e^2 k\sqrt n)$ for all $n,k\ge2$.
+For the positive-measure Lasserre bound of Cohn and Salmon at level $t$
+we obtain $2^{-n}\exp(\beta_t n)/(t+1)^{80}$, where $\beta_t>0$
+and $t\beta_t\to(\log 2)/2$. The second proof controls the entire
+matrix of products of subset functions, including the blocks of
+unequal degrees. We center these functions by a triangular substitution,
+combine coincidences and isolated edges into tensor powers of a
+positive operator, and bound the remaining graphs by intersections of
+balls. The measures are truncated moment data. We make no assumption
+that a point process realizes them.\par
+\endgroup
+\vspace{10pt}
+\noindent{\footnotesize\itshape This AI-assisted preprint has not been peer reviewed.
+The final section before the references describes the research process.}\par
+\vspace{7pt}
+\hrule height .25pt
+
+\section{Two lower bounds}\label{sec:one}
+How large must the order of a semidefinite relaxation be before it
+can give an upper bound of $2^{-n+o(n)}$ for the density of a sphere
+packing? We give necessary conditions for two specific relaxations.
+They test different kinds of positivity. In the first, one fixes a
+set of anchors and varies two marked points. In the second, both
+arguments of a kernel range over arbitrary sets of at most $t$ points.
+The estimates hold with the order specified as a function of the
+dimension, without any control of the rate of convergence of a hierarchy
+at a fixed dimension.
+
+Write $V_n$ for the volume of the unit Euclidean ball. We use minimum
+center distance one. Thus a center intensity $\rho$ corresponds to
+density $\rho V_n/2^n$. Throughout, $\log$ is natural. Set
+\[
+ c_*=\frac{1-\log 2}{2},\qquad b_d=\frac12\log\frac{2d}{d+1}
+ \quad(d\ge1),\qquad
+ \beta_t=\min_{2\le d\le t}\frac{b_d}{d+1}.
+\]
+Denote by $\MP_{n,k}$ the $k$-point density bound of
+\cite[Definition 2.2]{CLS} and by $\LA_{n,t}$ the positive-measure
+Lasserre bound of \cite[Definition 6.15]{CS}, expressed in density
+units. We give their precise definitions in Section~\ref{sec:defs}.
+
+\begin{theorem}[Anchors]\label{th:anchor}
+For all integers $n,k\ge2$,
+\begin{equation}\label{eq:anchor}
+  \MP_{n,k}\ \ge\ 2^{-n}\frac{\exp(c_* n)}{24e^2 k\sqrt n}.
+\end{equation}
+\end{theorem}
+\begin{theorem}[All blocks at one level]\label{th:full}
+For all integers $n,t\ge2$,
+\begin{equation}\label{eq:full}
+  \LA_{n,t}\ \ge\ 2^{-n}\frac{\exp(\beta_t n)}{(t+1)^{80}}.
+\end{equation}
+There exists a translation-invariant system of positive measures through
+order $2t$ that gives this value and passes all the tests at level $t$.
+Its restriction to any compact box also passes the compact tests and
+has singleton mass equal to the box volume times $e^{n\beta_t}/(V_n(t+1)^{80})$.
+\end{theorem}
+
+These are lower bounds on the values of optimization problems that
+bound the true density $\Delta_n$ from above. For example, if
+$\limsup_n n^{-1}\log k_n\le\kappa<c_*$, then
+\[
+  \limsup_n\frac{-\log_2\MP_{n,k_n}}n
+  \le 1-\frac{c_*-\kappa}{\log 2}<1.
+\]
+For subexponential $k_n$ the right side at $\kappa=0$ is
+$3/2-1/(2\log 2)=0.778652\ldots$. At fixed $t$, the corresponding
+bound for $\LA_{n,t}$ is $1-\beta_t/\log 2<1$, with
+$\beta_2=\log(4/3)/6$. A growing level requires a qualification.
+Indeed $t\beta_t\to(\log 2)/2$. Taking $d=t$ gives the upper limit,
+and any minimizer $d_t$ tends to infinity since the minimum tends
+to zero. Now $\beta_t\ge b_{d_t}/(t+1)$ gives the lower limit.
+If $t\log(t+1)=o(n)$, the factor above $2^{-n}$ in
+\eqref{eq:full} is still $\exp(\Omega(n/t))$, which is
+superpolynomial in $n$. Its logarithm divided by $n$ can tend to
+zero. No obstruction to exponent one for unbounded $t$ follows from
+this calculation alone.
+
+\subsection{Relation to earlier work}
+The compact positive-measure hierarchy was developed by de Laat and
+Vallentin \cite{dLV}. Cohn and Salmon \cite[Section 6]{CS} identify
+its rescaling limit, the translation-invariant Euclidean formulation
+and the dual value. Cohn, de Laat and Salmon \cite{CLS} give the
+Euclidean $k$-point program and its connection to compact problems.
+Exactness of the $k$-point bound on a fixed compact packing graph at
+$k\ge\alpha(G)+2$ \cite[Theorem 4.2]{BO} allows dependence on the
+independence number. Convergence of a copositive hierarchy at fixed
+dimension \cite[Theorem 10.8]{Bekker} also concerns a different
+limit. Here one may first take arbitrarily large boxes at each given
+dimension and order. Our argument does not use an interchange of limits.
+
+Our subset densities are products of pair factors. This ansatz
+already occurs in the realizability theory of Kuna, Lebowitz and
+Speer \cite[(3.1), Theorem 3.1]{KLS}. Their sufficient criterion
+$\rho\le1/(ebC(g))$ gives a genuine point process. For a hard core,
+$C(g)=\int|g-1|\ge V_n$ and $b\ge1$, so this criterion alone reaches
+at most $1/(eV_n)$. Our conclusion is restricted to finitely many
+orders and can hold at exponentially larger normalized intensity.
+In particular we never use existence of a process to justify positivity.
+
+The exponent in the subexponential anchor case has a long history at
+the pair level \cite[Conjecture 5.1 and (115)--(116)]{TS}. See
+also the pair bounds and shell constructions of Vanoni, Guo and
+Torquato \cite[Theorem 1 and Sections III--VI]{VGT}.
+Stronger results are available for two points, including the analysis
+of the linear programming exponent in \cite[Chapter 1]{OAI}.
+For related code bounds see \cite{Salmon}. We use a bounded shell
+whose height and radius vary with the desired order. Its purpose
+is to control all anchors with a loss linear in $k$ and to make the
+coincidence terms in the full moment calculation small. Our estimates
+leave room for improvements over the two-point upper bound. They do
+not classify arguments using relations among actual centers, such as
+the one in \cite{Zub}.
+
+\subsection{Strategy}
+Section~\ref{sec:shell} bounds the negative part of a single Fourier
+transform. In Section~\ref{sec:anchors} this suffices to prove a
+conditional covariance inequality. The full matrix requires additional
+work. Sections~\ref{sec:center}--\ref{sec:finish} separate two types
+of terms in its quadratic form. The matching terms have large operator
+norm, but can be estimated relative to a tensor product. The remaining
+terms have small absolute norm because several unit balls with
+separated centers have a small intersection. Appendix~\ref{app:check}
+gives a finite check on the coefficients. Appendix~\ref{app:window}
+examines what the same data imply when combined with a family of
+comparisons between dimensions.
+
+\section{Normalization and subset measures}\label{sec:defs}
+Let $I_j(X)$ be the space of subsets of $X\subseteq\R^n$ of
+cardinality at most $j$ with mutual distances at least one. We call
+such sets legal. The empty set is included. Each stratum has the
+quotient topology of legal ordered tuples modulo permutations, and
+the strata form a disjoint union. Omit $X$ when it is $\R^n$.
+
+\paragraph{The marked sum.}
+For a continuous real kernel $K$ on $\R^n\times\R^n\times I_{k-2}$
+write
+\[
+ (\BB_k K)(S)=
+  \sum_{\substack{J\subseteq S\\ |J|\le k-2}}
+  \ \sum_{\substack{x,y\in S\\J\cup\{x,y\}=S}}K(x,y,J),
+   \qquad S\in I_k.
+\]
+The marks are ordered. They may coincide or belong to $J$.
+Require invariance under translation of all three arguments,
+positive semidefiniteness in $x,y$ at every fixed $J$, and
+$(\BB_kK)(S)\le0$ for $2\le |S|\le k$. Finally,
+$h_0(x)=K(x,0,\va)$ must be integrable with integral one. Then
+\[
+ \MP_{n,k}=\frac{V_n}{2^n}\inf_K(\BB_kK)(\{0\}).
+\]
+In the distance-two convention of \cite{CLS}, the corresponding kernel
+$K_2$ satisfies $K(x,y,J)=2^n K_2(2x,2y,2J)$. This bijection
+preserves the integral normalization and gives the displayed objective.
+The separate lattice bound of that paper is outside our scope.
+
+\paragraph{The union test.}
+Consider translation-invariant nonnegative Radon measures $\nu$ on
+$I_{2t}$ with unit mass at $\va$. For each continuous compactly
+supported positive semidefinite kernel $K$ on $I_t\times I_t$ require
+\begin{equation}\label{eq:K}
+  \int_{I_{2t}}\ \sum_{\substack{A,B\in I_t\\ A\cup B=S}}
+             K(A,B)\,\dd\nu(S)\ \ge\ 0 .
+\end{equation}
+On the singleton stratum $\nu$ is $\rho$ times Lebesgue measure.
+The supremum of $\rho V_n/2^n$ over these data is $\LA_{n,t}$.
+Dilation by two changes the singleton intensity to $\rho/2^n$.
+Thus $\LA_{n,t}$ equals $V_n$ times the center-density objective
+$\mathrm{las}'_t(\R^n)$ in \cite{CS}. That paper also considers
+signed measures on compact spaces. We impose nonnegativity throughout.
+By \cite[Theorems 6.16 and 6.20]{CS}, the bound applies to the
+corresponding rescaled and dual values.
+
+It suffices to work with the restriction of $\nu$ to $I_{2t}(W)$
+for every compact cube $W$, and there to prove
+\begin{equation}\label{eq:Q}
+ \ssq_W(f)=\int_{I_{2t}(W)}\ 
+ \sum_{\substack{A,B\in I_t(W)\\ A\cup B=S}} f(A)f(B)\,\dd\nu(S)\ge0
+\end{equation}
+for all continuous real $f$. Indeed the support of the kernel in
+\eqref{eq:K} fits inside $I_t(W)^2$ for some such cube.
+Any continuous positive semidefinite kernel on a compact space
+is uniformly approximable by finite sums of kernels $f(A)f(B)$.
+To see this, form the Hilbert space generated by symbols $e_A$ with
+inner products $K(A,B)$, taking the quotient by the null space.
+Continuity gives a compact image of $A\mapsto e_A$. Project onto the
+linear span of a finite $\eps$-net in the image, then let $\eps$ decrease
+to zero. Uniform convergence suffices since the measure in the cube
+is finite and the number of summands is bounded in terms of $t$.
+
+\paragraph{Shared construction.}
+For an even, nonnegative bounded measurable pair factor $F$ vanishing
+on the open unit ball, put
+\[
+ H=F-1,\qquad [j]=\{1,\ldots,j\},\qquad
+ F_S(x)=\prod_{\{i,h\}\subseteq S}F(x_i-x_h),
+\]
+where the product is over unordered distinct pairs. For $j\ge1$ let
+$\nu_j$ be the pushforward to unordered sets of
+\begin{equation}\label{eq:product}
+    \frac{\rho^j}{j!}F_{[j]}(x)\,\dd x_1\cdots\dd x_j .
+\end{equation}
+Use a unit atom $\nu_0$ at $\va$. Repeated coordinates have Lebesgue
+measure zero. The measures are locally finite, supported on legal
+sets and translation invariant. For a compact box, restrict all
+coordinates to the box. The resulting restrictions agree on nested
+boxes. We sum the measures up to $k$ or $2t$ as appropriate. There
+is no probability normalization across different cardinalities.
+
+\section{A shell with small negative Fourier part}\label{sec:shell}
+Use the Fourier phase $-2\pi i x\cdot\xi$. Denote open balls about
+zero by $B_R$. We keep the shell parameter $q$ distinct from either
+hierarchy order.
+
+\begin{lemma}\label{lem:fourier}
+Let $n\ge2$ and $q\ge2$. Set
+\[
+ R=q^{2/n},\qquad \lambda=2/q,\qquad
+ F=1+\lambda\ind_{B_R}-(1+\lambda)\ind_{B_1}.
+\]
+Then $|H|\le1$, $1\le F\le1+\lambda$ outside $B_1$, and
+\begin{equation}\label{eq:eps}
+ \widehat H\ge-\eps,\qquad
+ \eps=24 V_n\sqrt n\,q\,e^{-c_*n}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $X$ uniform in $B_1$, put $\phi_n(s)=\E e^{isX_1}$.
+Writing $s=2\pi|\xi|$ gives
+\[
+  \widehat H(\xi)/V_n
+      =\lambda R^n\phi_n(Rs)-(1+\lambda)\phi_n(s).
+\]
+The slice density of $X_1$ is proportional to
+$(1-y^2)^{(n-1)/2}$ on $[-1,1]$. Integrating by parts with
+$(1-y^2)^{(n+1)/2}$ gives
+$\phi_n''+(n+1)\phi_n'/s+\phi_n=0$,
+with $\phi_n(0)=1$ and $\phi_n'(0)=0$. Before the first positive
+zero let $v=-s\phi_n'/\phi_n$. Then
+\[
+ s v'=v^2-nv+s^2.
+\]
+Starting at $v(0)=0$ it cannot reach $n/2$ for $0<s<n/2$,
+since the derivative at a first contact would be negative.
+Integration from any fixed smaller positive argument gives a
+strictly positive lower bound up to a putative first zero at or
+before $n/2$, precluding such a zero. Thus for $0\le s\le n/(2R)$
+we have $\phi_n(Rs)\ge R^{-n/2}\phi_n(s)$. As
+$\lambda R^{n/2}=2\ge1+\lambda$, this part is nonnegative.
+
+For even $d\ge2$ and $z>0$,
+\[
+ |\phi_d(z)|=\left|(d/2)!(2/z)^{d/2}J_{d/2}(z)\right|
+ \le \sqrt{\pi d}\,e^{1/(6d)}\left(\frac{d}{ez}\right)^{d/2}.
+\]
+The slice integral gives
+\[
+\phi_d(z)=\sum_{j\ge0}\frac{(-z^2/4)^j(d/2)!}{j!\,(d/2+j)!}
+\]
+by termwise integration and the beta integral.
+After removing the prefactor, the series is the Fourier coefficient
+of order $d/2$ in $\exp(iz\sin\theta)$, of modulus at most one.
+The estimate follows from Stirling's upper bound.
+For odd $n$, condition on the last coordinate $y$ and apply the
+even-dimensional bound with $d=n-1$ to
+$\phi_d(z\sqrt{1-y^2})$. The extra factor is at most
+\[
+  \frac{\int_{-1}^1(1-y^2)^{d/4}\,\dd y}
+       {\int_{-1}^1(1-y^2)^{d/2}\,\dd y}\le\sqrt2.
+\]
+For the inequality use $1-y^2\le(1-y^2/2)^2$ and rescale.
+Taking $d=n$ for even $n$, and using $d\le n$ and $R^{d/2}\le q$,
+we get for $s\ge n/(2R)$
+\[
+ |\phi_n(s)|\le6\sqrt n\,q\, e^{-c_* n},
+ \qquad |\phi_n(Rs)|\le6\sqrt n\, e^{-c_* n}.
+\]
+The squared constant needed even in the odd case is at most
+$2\pi\exp(1/(3d)+2c_*)<36$. Since $\lambda R^n=2q$ and
+$1+\lambda\le2$, this proves \eqref{eq:eps}.
+\end{proof}
+
+\section{Testing all anchor sets}\label{sec:anchors}
+\begin{proposition}\label{prop:suff}
+For the factor in \eqref{eq:product} suppose that $F\le L$, $L\ge1$,
+$H\in L^1(\R^n)$ and $\widehat H\ge-\eps$ with $\eps>0$.
+If $\rho>0$ and $\rho L^{k-2}\eps\le1$, every admissible kernel
+satisfies $(\BB_kK)(\{0\})\ge\rho$.
+\end{proposition}
+\begin{proof}
+Work in a compact cube $W$ of positive volume. For an anchor $J$ set
+\[
+ \mu_J=\sum_{z\in J}\delta_z,\qquad
+ p_J(x)=\rho\ind_W(x)\prod_{z\in J}F(x-z),\qquad
+ \ell_J=\mu_J+p_J(x)\,\dd x.
+\]
+With $K_J(x,y)=K(x,y,J)$ we have the exact identity
+\begin{align}
+ \sum_{r=1}^k\int(\BB_kK)(S)\,\dd\nu_r(S)
+   &=\sum_{j=0}^{k-2}\int(A_J+D_J)\,\dd\nu_j(J),\label{eq:split}\\
+ A_J&=\iint K_J(x,y)\,\dd\ell_J(x)\,\dd\ell_J(y),\notag\\
+ D_J&=\int K_J(x,x)p_J(x)\,\dd x\notag\\
+ &\quad+\iint K_J(x,y)p_J(x)p_J(y)H(x-y)\,\dd x\,\dd y.\notag
+\end{align}
+If both marks are old, the sum uses $\mu_J\otimes\mu_J$.
+If there is one new point, its choice changes $1/(j+1)!$ to
+$1/j!$. Pairing it with an old point in both orders gives the two
+cross terms of $A_J$. Pairing it with itself gives the first term
+of $D_J$ with a single factor $p_J$. For two distinct new points
+the ordered choice changes $1/(j+2)!$ to $1/j!$, and their extra
+factor $F(x-y)=1+H(x-y)$ supplies the remaining two terms.
+All integrations are finite by compactness and boundedness.
+
+Positive semidefiniteness gives $A_J\ge0$. For every bounded
+measurable real function $g$, Plancherel applied to $gp_J$ gives
+\[
+ \int g^2p_J+\iint g(x)g(y)p_J(x)p_J(y)H(x-y)\,\dd x\,\dd y
+ \ \ge\ \int g^2p_J(1-\eps p_J)\ \ge\ 0
+\]
+because $p_J\le\rho L^{|J|}$. For each $J$, apply this to the
+coordinate functions of the finite-dimensional approximations of
+$K_J$ from Section~\ref{sec:defs}. Passing to the limit gives
+$D_J\ge0$. No choice of a common feature basis across anchors is needed.
+
+Keep only $A_\va$ on the right of \eqref{eq:split}, and apply the
+sign condition to the left. Translation invariance gives
+\[
+ \rho |W|(\BB_kK)(\{0\})
+     \ \ge\ \rho^2\int_{\R^n}h_0(z)|W\cap(W-z)|\,\dd z.
+\]
+Divide by $\rho|W|$ and increase the side length without bound.
+The overlap ratio tends to one for every $z$ and is bounded by one.
+The integrable empty-anchor kernel has integral one. This proves
+the claim without taking any limit of nonempty-anchor integrals.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:anchor}]
+Apply Lemma~\ref{lem:fourier} at $q=k$. Then
+$L=1+2/k$ satisfies $L^{k-2}\le e^2$. Taking
+$\rho=e^{c_* n}/(24e^2 V_n k\sqrt n)$ in
+Proposition~\ref{prop:suff} proves \eqref{eq:anchor}.
+\end{proof}
+
+\section{Centering the entire moment matrix}\label{sec:center}
+Fix $n,t\ge2$ for the rest of the main proof, and write $T=t+1$.
+In Lemma~\ref{lem:fourier} take $q=200t^2$ and allow any intensity
+\begin{equation}\label{eq:rho}
+ 0<\rho\le \frac{e^{n\beta_t}}{V_n T^{80}}.
+\end{equation}
+We write $p,h$ for degrees, to avoid confusion with the shell
+parameter. On $\HH=L^2(W)$ let $C$ be the compression of
+$\id+\rho H*$, so
+\[
+ (Cf)(x)=f(x)+\rho\int_W H(x-y)f(y)\,\dd y .
+\]
+Zero extension, Plancherel and \eqref{eq:eps} give
+\begin{equation}\label{eq:C}
+ C\ \ge\ \left(1-24\sqrt n\, q T^{-80}e^{-n(c_*-\beta_t)}\right)\id
+ \ \ge\ \tfrac12\id.
+\end{equation}
+Indeed $q\le T^7$, $\beta_t\le\log(4/3)/6<0.048$,
+$c_*>0.153$, and $\sqrt n\,e^{-0.1n}<2$. This operator is bounded
+on every box. We need no dimension-free upper bound on its norm.
+
+\subsection{Formal factorial integrals}
+We describe precisely an algebra for evaluating \eqref{eq:Q}. Write
+$N_S(\dd x_S)$ for the formal operation of summing over ordered
+distinct points with labels in $S$, and take the empty operation to
+be one. It is enough to describe the value $\ev$ of products of at
+most two integrals. On a single integral with $j$ labels, replace
+the factorial measure by $\rho^j F_{[j]}(x)\,\dd x$ after relabeling.
+For the product of two such integrals with disjoint label lists,
+sum over all partial matchings between the two lists. Each matched pair
+is identified as one variable, integrated just once. Use the single
+integral rule on the resulting union. Additional ordinary Lebesgue
+variables are integrated independently. Bounded kernels on the box
+suffice for all these operations.
+
+For $f_p(x)=f(\{x_1,\ldots,x_p\})$ on legal tuples, extended by
+zero elsewhere, one has
+\[
+ \ssq_W(f)=\ev\left[\left(\sum_{p=0}^t\frac1{p!}
+         \int_{W^p} f_p(x)N_{[p]}(\dd x)\right)^2\right].
+\]
+Here $N_{[p]}$ uses the label set $[p]$ and $\ev$ acts on the
+whole square. Indeed two ordered tuples of distinct points give a
+unique matching of their common points. A pair of unordered sets
+of sizes $p,h$ has $p!h!$ such orderings. After identification,
+the distinct labels on the union parametrize its assignments,
+giving exactly the factorial denominator in \eqref{eq:product} when
+one sums over all assignments to an unordered union. Thus the rule
+uses only the prescribed union measure.
+
+For a symmetric bounded measurable function $g_p$ supported on
+legal tuples, put
+\begin{equation}\label{eq:Y}
+ Y_p(g_p)=\frac{\rho^{-p/2}}{\sqrt{p!}}
+  \sum_{S\subseteq[p]}(-\rho)^{p-|S|}
+    \int_{W^p}\frac{g_p(x)}{F_S(x)}
+        N_S(\dd x_S)\,\dd x_{[p]\setminus S}.
+\end{equation}
+Use value zero for the quotient on illegal tuples. In particular
+$Y_0(g_0)=g_0$. This change of variables is triangular with an
+invertible diagonal. To eliminate a highest degree $p$ with ordered
+coefficient $f_p/p!$, choose
+$g_p=\rho^{p/2}F_{[p]} f_p/\sqrt{p!}$ and subtract $Y_p(g_p)$.
+The lower coefficients after integration over the unused variables
+are bounded and supported on legal tuples. Symmetrizing them preserves
+the expression. Recursing downward expresses the quantity to be squared
+as $\sum_{p=0}^tY_p(g_p)$. This step needs only finitely many integrals.
+
+\subsection{Surviving graphs}\label{sec:survive}
+Consider $\ev(Y_p(g_p)Y_h(g_h))$. A partial matching $M$ of size
+$m$ between $[p]$ and a right copy of $[h]$ can occur only for
+choices $S,U$ containing its respective endpoints. Write $S',U'$
+for the chosen labels outside the matching, and $F_M$ for the product
+on the $m$ common points. On the support of $g_pg_h$ the quotient
+of the pair factor on the union by $F_S F_U$ is
+\begin{equation}\label{eq:quot}
+  F_M^{-1}\prod_{i\in S',\,j\in U'}(1+H(x_i-y_j)).
+\end{equation}
+Pairs internal to the common points occur twice in the denominator
+and once in the numerator. Other internal factors cancel, even for
+pairs joining a common point to a noncommon point.
+
+The power of $\rho$ in each summand, including the normalization,
+is
+\[
+ -\tfrac12(p+h)+(p-|S|)+(h-|U|)+|S|+|U|-m
+   =\tfrac12(p+h)-m .
+\]
+Expand the product in \eqref{eq:quot} into bipartite graphs.
+For each graph a nonmatched label missed by every edge can be chosen
+or omitted, with opposite signs. The sum over $S,U$ therefore leaves
+exactly the graphs covering every nonmatched label, each with
+coefficient one. Each nonmatched label carries a factor $\sqrt\rho$,
+and each coincidence has the identity kernel. There is also an
+overall $1/\sqrt{p!h!}$.
+
+Combine the coincidence pairs and the connected components consisting
+of one edge. Together they form a partial matching of size $\ell$.
+For a fixed such matching, permute both label lists to bring its
+paired coordinates first and put
+\[
+ r=p-\ell,\quad s=h-\ell,\quad u=r+s .
+\]
+Apart from the common factorial coefficient, its contribution is
+the bilinear form between $g_p$ and $g_h$ of
+\begin{equation}\label{eq:tens}
+       P_\ell\otimes D_{r,s}.
+\end{equation}
+In $P_\ell$ each pair is either a coincidence $\id$ or the kernel
+$\rho H(x-y)$, summed over choices, with the factor $1/F_M$ on
+the actual coincidences. In $D_{r,s}$ the kernel is $\rho^{u/2}$
+times the sum of products of $H$ over bipartite graphs with no
+isolated vertex and no component consisting of one edge. Restrict
+the left $r$-tuple and the right $s$-tuple separately to be legal,
+and extend by zero. The empty case $D_{0,0}=1$ is scalar.
+All other nonzero cases have $r,s\ge1$ and $u\ge3$.
+
+The functions $g_p,g_h$ already ensure legality on the whole of
+each side. Consequently we need no extra constraints coupling the
+two groups of coordinates in \eqref{eq:tens}. We may extend the
+coincidence factor to all tuples as in the next section. Partial
+identification takes place only across the two sides. The marginals
+on each whole tuple remain absolutely continuous with respect to
+Lebesgue measure, so this calculation never requires restricting
+an $L^2$ function to an internal diagonal.
+
+\section{Relative bounds for the matching terms}\label{sec:match}
+Define $Z(x,y)=1/F(x-y)-1$ at legal distances and zero otherwise.
+Thus $\norm{Z}_\infty\le\lambda=1/(100t^2)$. The extension replaces
+each pair reciprocal by $1+Z$ on the whole space. For a graph $E$
+on $[\ell]$, let $U(E)$ be its set of incident vertices and let
+$\mm_E$ denote multiplication on those coordinates by
+$\prod_{ij\in E}Z(x_i,x_j)$. The empty product is one.
+We claim that
+\begin{equation}\label{eq:P}
+ P_\ell=\sum_{E\subseteq\binom{[\ell]}2}
+     \mm_E\otimes C^{\otimes([\ell]\setminus U(E))},
+\end{equation}
+using the specified coordinate order in each term. Indeed expand
+$1/F_M$ as a product of $1+Z$. Choosing the $Z$-edges $E$ first
+forces every incident pair of the matching to be a coincidence.
+The remaining coordinates each sum their identity and single-edge
+kernels to $C$.
+
+Put $B_j=(C^{-1/2})^{\otimes j}$ with $B_0=1$. By \eqref{eq:C},
+the norm of $C^{-1/2}$ is at most $\sqrt2$. Conjugate \eqref{eq:P}
+by $B_\ell$ on both sides. On every free coordinate the result
+is the identity. The incident coordinates cost at most $2^{|U(E)|}$
+times the multiplier norm, so
+\begin{align}
+ \norm{B_\ell P_\ell B_\ell-\id}
+ &\le\sum_{E\ne\va}2^{|U(E)|}\lambda^{|E|}
+ \le (1+4\lambda)^{\binom\ell2}-1
+ \le e^{0.02}-1<0.03.\label{eq:Pnorm}
+\end{align}
+Multipliers and free copies of $C$ act on disjoint coordinates.
+There is no commutation assertion within a single coordinate.
+We use the full tensor Hilbert space for these norm estimates,
+without assuming that $B_j$ preserves legal support.
+
+Write
+\[
+ a_p=\norm{(C^{1/2})^{\otimes p}g_p}_2,\qquad a_0=|g_0|.
+\]
+A complete matching is possible only at $p=h=\ell$. For each $p$
+there are $p!$ bijections and, by symmetry, all give the same form.
+The factorials therefore cancel. By \eqref{eq:Pnorm} their total
+contribution to the square is at least $0.97\sum_{p=0}^t a_p^2$,
+including the constant term.
+
+\section{The remaining bipartite graphs}\label{sec:rem}
+\begin{lemma}\label{lem:D}
+For $1\le r,s\le t$ and $u=r+s\ge3$,
+\begin{equation}\label{eq:D}
+ \norm{D_{r,s}}_{L^2(W^s)\to L^2(W^r)}\le T^{-21u}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+There are two separate counting issues. We first control cancellation
+in a signed graph sum, then count a sparse family of graphs sufficient
+to cover its support.
+
+\paragraph{The signed sum.}
+Write $G_{r,s}$ for the kernel before multiplication by $\rho^{u/2}$.
+Use inclusion and exclusion for the events that a specified vertex
+is isolated or that a specified edge is an entire component.
+A compatible set of events specifies isolated vertices and a matching
+disjoint from them. There are at most $2^u T^r$ choices, by indicating
+a subset of vertices and for each left vertex either a right partner
+or none. Each forced edge has weight of modulus at most one. Edges
+forced absent contribute one, and the sum over the presence or
+absence of each unrestricted edge is $F$. Thus
+\[
+ |G_{r,s}|\le 2^u T^r(1+\lambda)^{rs}
+       \le 2^u T^r e^{0.01}\le T^{3u}.
+\]
+This estimate is made before taking absolute values of individual
+graph monomials in the original sum.
+
+\paragraph{A partition of the support.}
+Where the sum is nonzero, some contributing graph has all its edge
+lengths at most $R$. At each vertex choose one incident edge for
+degree one, and two distinct incident edges otherwise. The union
+of the choices has no isolated vertex or one-edge component.
+Indeed a degree at least two stays at least two, and any leaf of
+the original graph had a neighbor of degree at least two.
+Each vertex has at most $t+\binom t2\le T^2$ choices. There are
+at most $T^{2u}$ possible witnesses. Order them and assign each
+point of the support to the first available witness with the required
+distances. These pieces are measurable, and the same witness will
+be used for both row and column bounds on a piece.
+
+\paragraph{Intersections.}
+Given $d$ centers $z_i$ at pairwise distances at least one with
+mean $\bar z$,
+\[
+ \frac1d\sum_{i=1}^d |x-z_i|^2
+ =|x-\bar z|^2+\frac1{d^2}\sum_{i<j}|z_i-z_j|^2
+ \ge |x-\bar z|^2+\frac{d-1}{2d}.
+\]
+The intersection of the radius-$R$ balls has volume at most
+\[
+ V_n R^n e^{-n b_d(R)},\qquad
+ b_d(R)=-\tfrac12\log\left(1-\frac{d-1}{2dR^2}\right)
+        \ge b_d-\log R .
+\]
+For the last inequality the derivative with respect to $\log R$
+has absolute value at most one for $R\ge1$, and $b_d(1)=b_d$.
+This includes $d=1$.
+
+For a fixed witness let $d_v$ be its degrees. Each leaf adjoins a
+vertex of degree at least two. Counting leaves by their neighbors,
+\[
+ \sum_v b_{d_v}
+  \ \ge\ \beta_t\sum_{v:\,d_v\ge2}(1+d_v)
+  \ \ge\ \beta_t u .
+\]
+For fixed legal left points, integrate the right variables using
+their respective intersections and discard any further constraints.
+This gives a uniform absolute row integral on the piece of at most
+\[
+ T^{3u}\rho^{u/2}(V_n R^n)^s
+          \exp\left(-n\sum_{v\ \mathrm{right}} b_{d_v}(R)\right).
+\]
+For the column integral use $r$ and the left vertices instead.
+Every illegal row or column vanishes. Schur's test takes
+the geometric mean of the two upper bounds, which is essential when
+$r\ne s$. Summing over the witnesses gives
+\begin{align*}
+ \norm{D_{r,s}}&\le T^{5u}(\rho V_n R^n)^{u/2}
+                  e^{-nu(\beta_t-\log R)/2}\\
+              &\le T^{(5-40)u}(R^n)^u
+               \le T^{-21u}.
+\end{align*}
+Here we used \eqref{eq:rho} and $R^n=q^2\le T^{14}$.
+\end{proof}
+
+\section{Positivity and passage to Euclidean space}\label{sec:finish}
+\begin{proof}[Proof of Theorem~\ref{th:full}]
+The number of partial matchings of size $\ell$ between the $p$ and
+$h$ labels, with the coefficient from Section~\ref{sec:survive},
+gives
+\[
+ \frac{\binom p\ell\binom h\ell\ell!}{\sqrt{p!h!}}
+  =\frac{\sqrt{p!h!}}{\ell!r!s!}\le T^{u/2}.
+\]
+Indeed $p!/\ell!\le T^r$ and $h!/\ell!\le T^s$.
+For each matching with a nonempty residual kernel, normalize the
+bilinear form \eqref{eq:tens} by $B_p$ and $B_h$. The matching block
+has norm at most $1.03$, and the residual block has norm at most
+$2^{u/2}T^{-21u}$ by \eqref{eq:C} and Lemma~\ref{lem:D}. The factors
+$B_j$ commute with coordinate permutations. Thus for each $p,h,\ell$
+with $u\ge3$ the aggregate absolute contribution is at most
+\[
+ 1.03(2T)^{u/2}T^{-21u}a_pa_h\le T^{-18u}a_pa_h .
+\]
+For fixed $p$ at most $T^2$ pairs $h,\ell$ occur. Using
+$2a_pa_h\le a_p^2+a_h^2$ and symmetry, the entire error is at most
+$T^{-52}\sum_p a_p^2$. Combining with the complete matchings gives
+\[
+ \ev\left[\left(\sum_{p=0}^tY_p(g_p)\right)^2\right]
+   \ge (0.97-T^{-52})\sum_{p=0}^t a_p^2\ge0 .
+\]
+The change of variables proves \eqref{eq:Q} on every cube. The
+measures \eqref{eq:product}, now on all of $\R^n$ through order
+$2t$, have unit empty mass and singleton intensity $\rho$. The
+compact-support argument in Section~\ref{sec:defs} proves
+\eqref{eq:K}. Take equality in \eqref{eq:rho} and convert to density
+units to obtain \eqref{eq:full}.
+\end{proof}
+
+\begin{example}[First mixed block]
+For $p=2,h=1$ the unmatched term is the two-edge star. One coincidence
+or isolated edge would leave an isolated vertex and contributes
+nothing in this grouping. For $p=h=2$ a complete pairing gives
+$C\otimes C+\mm_{\{12\}}$ in paired coordinates, and there are two
+bijections. With one pair the remaining two vertices cannot contribute.
+With no pair there are four three-edge trees and a four-cycle. Already
+at this level one must account for the star between unequal degrees.
+\end{example}
+
+\appendix
+\section{Finite identities and exact checks}\label{app:check}
+On a finite vertex set give each vertex a weight $w_i>0$ and use
+symmetric factors $F_{ij}\ge0$ with $F_{ii}=0$. Put
+$m_A=\prod_{i\in A}w_i\prod_{\{i,j\}\subseteq A}F_{ij}$, with
+$m_\va=1$, and $H_{ij}=F_{ij}-1$. A set is legal here if $m_A>0$.
+For an anchor $J$ put $p_i=w_i\prod_{z\in J}F_{iz}$. Then
+\[
+ m_{J\cup\{i,j\}}=m_J
+  \big[(\ind_J(i)+p_i)(\ind_J(j)+p_j)
+       +p_i\ind_{i=j}+p_ip_jH_{ij}\big].
+\]
+On an old vertex $p_i=0$. At a repeated new vertex $H_{ii}=-1$
+cancels the quadratic term, leaving $p_i$. Two distinct new vertices
+instead give $p_ip_jF_{ij}$. This recovers the three cases of
+\eqref{eq:split}.
+
+For a second check use formal symbols $X_U X_V=X_{U\cup V}$ and
+$\ev X_U=m_U$. For legal $A$ center by
+$L_A=\sum_{U\subseteq A}(-1)^{|A|-|U|} X_U/m_U$.
+The two finite differences in $\ev(L_A L_B)$ act on
+\[
+ \frac{m_{U\cup V}}{m_Um_V}
+   =\sum_{M\subseteq U\cap V}\frac1{m_M}
+          \prod_{i\in U\setminus M,\,j\in V\setminus M}F_{ij}.
+\]
+All proper subsets of $U\cap V$ give zero because one diagonal factor
+survives. The remaining term is the ratio on the left by cancellation.
+Sum over $M$ first, expand $F=1+H$, and take the differences on
+the remaining labels. An uncovered label cancels and the surviving
+terms are the covering graphs of Section~\ref{sec:survive}. The discrete
+counterpart of the paired kernel is
+$\ind_{i=j}/w_i+H_{ij}$, with the reciprocal pair correction on
+coincidences as in \eqref{eq:P}.
+
+The accompanying program \texttt{check\_moments.py} compares the
+finite differences directly with a reconstruction by partial
+matchings, endpoint sets of the reciprocal corrections and nonempty
+row neighborhoods in the residual graph. It uses every labelled
+forbidden graph on one through five vertices and degrees up to four.
+It separately checks bipartite graph sums and the sparse choices for
+several sizes through $4$ by $4$. These checks test the algebra.
+The finite weights need not obey the smallness estimates used for
+the continuous operator.
+
+\section{A limitation of tests with two windows}\label{app:window}
+The purpose of this appendix is to check a possible additional use
+of the constructed moments. A necessary inequality between dimensions
+uses two arbitrary nonnegative windows on the projected coordinates.
+We show that a specified system of such inequalities can coexist with
+either hierarchy and oscillation of the normalized logarithm of the
+intensity. The comparison constants of the model will be defined
+explicitly. We make no identification with the best constants for
+real point sets.
+
+\subsection{An inequality for finite point sets}
+In $\R^n$ let $K_n(b)$ be the supremum of the $\ell^2$ operator
+norm of the matrix $\ind_{\{|x_i-x'_j|\le b\}}$ between any two
+finite sets, each separately of minimum distance one. There is no
+cross separation. This is finite by the disjoint half-ball volume
+bound on rows and columns. Take $N=n+m$, $m\ge1$, and any orthogonal
+splitting into $(x,y)\in\R^n\times\R^m$. For a positive measure $M$
+on $\R^N$, $a>0$, $b\ge1$, and $v=(v_x,v_y)$, write
+\begin{align*}
+ C_{g,h}(y)&=\int_{\R^m} g(z)h(z+y)\,\dd z,\\
+ Q_g&=\int \ind_{\{|x|<a\}} C_{g,g}(y)\,\dd M(x,y),\\
+ T_{g,h}&=\int \ind_{\{|x-v_x|\le ab\}} C_{g,h}(y-v_y)\,\dd M(x,y).
+\end{align*}
+Windows are nonnegative functions in $L^1\cap L^2(\R^m)$ of
+$L^2$ norm one. For any finite legal set of centers $z_i=(x_i,y_i)$,
+let $M=\sum_{i,j}w_iw_j\delta_{z_i-z_j}$ with $w_i\ge0$ and
+$\sum_i w_i^2=1$. Then
+\begin{equation}\label{eq:realwindow}
+       T_{g,h}\le K_n(b)\sqrt{Q_g Q_h}.
+\end{equation}
+
+To prove this, first take an arbitrary weighted list of horizontal
+points, allowing coincidences. Discard zero weights and assign
+independent exponential clocks of rates $u_i$ equal to the remaining
+weights. Keep a point if its clock rings first among all points at
+distance strictly below $a$ from it, including itself. The survivors
+are $a$-separated. Each survival probability is
+$\pi_i=u_i/\sum_{j:\,|x_i-x_j|<a}u_j$. Give each survivor weight
+$u_i/\pi_i$ and each discarded point weight zero. The mean weight
+vector is unchanged and its expected squared norm is
+$\sum_{i,j:\,|x_i-x_j|<a}u_i u_j$.
+Do this independently on two lists. The expected bilinear sum for
+the closed threshold $ab$ is unchanged, even if one list is shifted.
+After rescaling by $a$, the sum is bounded for each realization by
+$K_n(b)$ times the product of the two norms. Cauchy--Schwarz gives
+the bound by the geometric mean of the two expected squared norms
+times $K_n(b)$.
+
+Apply this at each $z\in\R^m$ to the two lists with weights
+$w_i g(z-y_i)$ and $w_j h(z-y_j-v_y)$, shifting the second horizontal
+list by $v_x$. Integrate in $z$ and use Cauchy--Schwarz once again.
+Substitution of $z-y_i$ gives exactly \eqref{eq:realwindow}.
+
+\subsection{A family of model measures}
+Choose $0<\alpha<\gamma\le0.06$ and define, for $x\ge1$,
+\[
+ \eta(x)=\frac{\alpha+\gamma}2+
+       \frac{\gamma-\alpha}2\sin(\log\log(x+e)),\qquad
+ D_j=e^{j\eta(j)} .
+\]
+We will use either of the following parameter choices on a tail
+of the dimensions.
+\begin{enumerate}
+ \item For the anchored tests let $\alpha=0.04$, $\gamma=0.06$
+ and $q_j=\lceil e^{0.05j}\rceil$.
+ \item For the full matrix fix $t\ge2$, choose
+ $0<\alpha<\gamma<\beta_t$, and use $q_j=200t^2$.
+\end{enumerate}
+In each dimension use the factor $F_j$ of Lemma~\ref{lem:fourier}
+at $q_j$ and $\rho_j=D_j/V_j$. Define
+\[
+ M_j=\delta_0+\rho_jF_j(x)\,\dd x,\qquad
+ K_j^*(b)=\sup_{v\in\R^j}M_j(\overline B_b(v)).
+\]
+The off-diagonal term is the ordered two-point density of
+\eqref{eq:product} per unit volume at the first point, divided by
+the singleton intensity and pushed to differences. The diagonal
+has mass one.
+
+\begin{proposition}\label{prop:osc}
+For all sufficiently large $j$, the first choice gives nonnegative
+anchor forms through $k=q_j$. The second gives the full positive
+moment matrix through level $t$. In each case $\widehat M_j$ is
+nonnegative with atom $\rho_j$ at zero. For all $b\ge1$,
+\begin{equation}\label{eq:modelK}
+ D_jb^j\le K_j^*(b)\le1+(1+2/q_j)D_jb^j .
+\end{equation}
+For every $N>n$ on the same sufficiently large tail, taking $M=M_N$
+gives, simultaneously for all the above splittings, windows,
+thresholds and shifts,
+\begin{equation}\label{eq:two}
+ T_{g,h}\le D_n b^n\sqrt{Q_g Q_h}
+          \le K_n^*(b)\sqrt{Q_g Q_h}.
+\end{equation}
+The set of limit points of $j^{-1}\log D_j$ is the whole interval
+$[\alpha,\gamma]$. The density exponent of these formal data is
+$1-\eta(j)/\log 2$.
+\end{proposition}
+
+\begin{proof}
+For the first choice,
+\[
+ \rho_j(1+2/q_j)^{q_j-2}\eps_j
+ \le48e^2\sqrt j\,\exp((0.06+0.05-c_*)j)\longrightarrow0
+\]
+with $\eps_j$ from \eqref{eq:eps}. Thus the covariance argument
+works for all the stated anchors. For the second choice
+$\rho_j$ satisfies \eqref{eq:rho} eventually since $\gamma<\beta_t$.
+In either case $\widehat M_j=\rho_j\delta_0+
+(1+\rho_j\widehat H_j)\,\dd\xi$ is nonnegative. A translated ball
+far from the shell gives the lower bound in \eqref{eq:modelK},
+and $F_j\le1+2/q_j$ gives the upper one. The limit points follow
+by taking real inverse images of successive phases of the sine and
+rounding to integers. The derivative of the phase tends to zero.
+In particular $j^{-1}\log(K_j^*(b)/b^j)$ differs from $\eta(j)$ by
+$O(1/j)$ uniformly for $b\ge1$.
+
+We prove \eqref{eq:two}. On a sufficiently large tail
+$|(x\eta(x))'|<0.08$, hence $D_N/D_n\le e^{0.08m}$.
+Also $2/q_N\le0.05$. For one window define
+\[
+ d_g=\frac{V_n a^n}{V_N}\left(\int g\right)^2,\qquad
+ \delta_g=\Prob\{|X|^2+|Z-Z'|^2\ge1\},
+\]
+where $X$ is uniform in the horizontal ball of radius $a$ and
+$Z,Z'$ have common density $p=g/\int g$, all independent. The
+diagonal and off-diagonal parts give
+\[
+ Q_g\ge1+D_Nd_g\delta_g,\qquad
+ T_{g,h}\le1+1.05D_N b^n\sqrt{d_gd_h}.
+\]
+Indeed $C_{g,g}(0)=1$, $C_{g,h}\le1$ and integration of the latter
+over all translations gives $(\int g)(\int h)$. Outside the hard
+core $F_N$ lies between one and $1.05$. It suffices to show
+\begin{equation}\label{eq:one}
+ 1+1.05D_N d_g\le D_n(1+D_N d_g\delta_g).
+\end{equation}
+This holds for $\delta_g\ge10^{-6}$ once $D_n\ge1.05\cdot10^6$.
+
+Suppose $\delta_g<10^{-6}$. Put $w=ae^{-0.01/n}$. Since
+$\Prob\{|X|\ge w\}=1-e^{-0.01}>0.009$, we must have $w<1$.
+Put $r^2=1-w^2$. Independence gives
+$\Prob\{|Z-Z'|>r\}\le p_0=0.00012$. By averaging, some closed
+ball of radius $r$ has mass $P\ge1-p_0$ for $Z$. Condition on this
+ball and denote the resulting density by $\tilde p$. Two independent
+conditional draws have distance at most $2r$, with probability at
+most $p_0/P^2$ of exceeding $r$. Thus their common covariance has
+trace at most $r^2(1+3p_0/P^2)/2\le1.001r^2/2$.
+
+The conditional density has bounded support and finite squared
+integral, so its differential entropy is finite. Jensen's inequality
+gives $-\log\int\tilde p^2\le-\int\tilde p\log\tilde p$.
+The Gaussian entropy bound at the given trace follows by nonnegativity
+of relative entropy against the isotropic Gaussian of equal mean and
+trace. As $\int\tilde p^2\le P^{-2}/(\int g)^2$, we obtain
+\[
+ \left(\int g\right)^2\le P^{-2}(\pi e\,1.001 r^2/m)^{m/2}.
+\]
+Now $a^n=e^{0.01} w^n$ and
+$w^n(1-w^2)^{m/2}\le(n/N)^{n/2}(m/N)^{m/2}$ by maximization.
+Using $V_j=\pi^{j/2}/\Gamma(1+j/2)$ and the Stirling remainder
+between $0$ and $1/(6j)$ in $\log\Gamma(1+j/2)$ yields
+\[
+ d_g\le e^{0.01+1/(6N)}P^{-2}\sqrt{N/n}\,
+             (1.001/2)^{m/2}\le e^{0.013-0.34m}
+       \qquad(n\ge100).
+\]
+For the last inequality use $\frac12\log(N/n)\le m/(2n)$.
+Consequently, for sufficiently large $n$ uniformly in $m\ge1$,
+\[
+ D_n^{-1}+1.05(D_N/D_n)d_g
+ \le e^{-\alpha n}+1.05 e^{0.013-0.26m}<1,
+\]
+proving \eqref{eq:one} also in this case. Finally divide the bound
+for $T_{g,h}$ by $b^n\ge1$ and use
+$1+\sqrt{AB}\le\sqrt{(1+A)(1+B)}$ for nonnegative $A,B$,
+followed by \eqref{eq:one} for both windows.
+\end{proof}
+
+The constants $K_j^*$ use the model measures themselves. They
+satisfy the displayed comparisons and the ball-count definition.
+They need not equal $K_j$, which takes a supremum over actual pairs
+of sets. Proposition~\ref{prop:osc} therefore concerns only the
+specified system with $K_j^*$. It neither constructs an oscillating
+sequence of optimal packing densities nor proves that any of the
+truncated measures extend to all orders.
+
+\section*{Scope, verification and authorship}
+The question whether $-\log_2(\Delta_n)/n$ converges for the optimal density
+$\Delta_n$ of arbitrary Euclidean sphere packings remains open.
+The companion program checks the subset identities, the combinatorial estimates and selected constants with integer or rational arithmetic. The operator bounds and the limit arguments are proved here analytically.
+
+The author uses the publication name janahesse580, set the research
+objectives, directed the project and authorized public release.
+OpenAI Codex carried out substantial mathematical development, including
+proposing arguments and checking them, searched the literature, wrote
+and ran the verification code, and drafted and revised the manuscript.
+These checks are internal. The work has not been peer reviewed.
+The literature comparisons describe the sources examined and do not
+establish priority.
+
+\clearpage
+\begingroup\raggedright
+\begin{thebibliography}{99}
+\bibitem{Bekker} B. Bekker.
+Optimization hierarchies for extremal geometry through complete positivity.
+Thesis, 2026. \arxiv{2609.34845v1}.
+\bibitem{BO} B. Bekker and F. M. de Oliveira Filho.
+On the convergence of the $k$-point bound for topological packing graphs.
+\arxiv{2306.02725v1}.
+\bibitem{CLS} H. Cohn, D. de Laat and A. Salmon.
+Three-point bounds for sphere packing.
+\arxiv{2206.15373v1}.
+\bibitem{CS} H. Cohn and A. Salmon.
+Sphere packing bounds via rescaling.
+\arxiv{2108.10936v1}.
+\bibitem{dLV} D. de Laat and F. Vallentin.
+A semidefinite programming hierarchy for packing problems in discrete geometry.
+\emph{Math. Program.} \textbf{151} (2015), 529--553.
+\doi{10.1007/s10107-014-0843-4}. \arxiv{1311.3789v3}.
+\bibitem{KLS} T. Kuna, J. L. Lebowitz and E. R. Speer.
+Realizability of point processes. \emph{J. Stat. Phys.}
+\textbf{129} (2007), 417--439.
+\doi{10.1007/s10955-007-9393-y}. \arxiv{math-ph/0612075v2}.
+\bibitem{OAI} OpenAI.
+\href{https://cdn.openai.com/pdf/ten-proofs-oai.pdf}{Ten advances in mathematics and theoretical computer science}.
+Research report, Chapter 1.
+\bibitem{Salmon} A. Salmon.
+The rate of the Delsarte bound for binary codes and spheres.
+\arxiv{2610.21263}.
+\bibitem{TS} S. Torquato and F. H. Stillinger.
+New conjectural lower bounds on the optimal density of sphere packings.
+\emph{Exp. Math.} \textbf{15} (2006), 307--331.
+\doi{10.1080/10586458.2006.10128964}. \arxiv{math/0508381v2}.
+\bibitem{VGT} C. Vanoni, A. Guo and S. Torquato.
+Analysis of conjectural improvements to Minkowski's lower bound on the sphere packing density.
+\arxiv{2608.00920v4}.
+\bibitem{Zub} N. Zubrilina.
+Beyond Cohn--Elkies. \arxiv{2612.31342}.
+\end{thebibliography}
+\endgroup
+
+\end{document}
