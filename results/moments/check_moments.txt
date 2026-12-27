@@ -1,0 +1,4 @@
+Scalar and matching count checks passed
+Labelled forbidden graphs 1099 anchor entries 324780 moment entries 91893
+Weighted bipartite subgraphs 140448
+All exact checks passed

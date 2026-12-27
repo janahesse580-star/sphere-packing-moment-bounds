@@ -1,0 +1,3 @@
+Rational exponential and conditional mass estimates passed
+Labelled graphs 1099 weighted orders 124469
+All survival probability and second moment checks passed
