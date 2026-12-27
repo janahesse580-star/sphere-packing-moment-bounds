@@ -1,0 +1,21 @@
+Exponential lower bounds on multipoint and Lasserre relaxations for Euclidean sphere packing
+Preprint and computational materials, version 1.0.0, 2026-12-27
+janahesse580
+https://github.com/janahesse580-star/sphere-packing-moment-bounds/releases/tag/v1.0.0
+
+The original computer programs are offered under the Apache License,
+Version 2.0. See LICENSE.
+
+The original paper material, TeX sources, documentation and result logs
+are offered under the Creative Commons Attribution 4.0 International
+license. Credit janahesse580, identify the release, include the license
+link and note any changes.
+https://creativecommons.org/licenses/by/4.0/
+
+These grants cover rights held by the licensor. Third-party materials
+remain subject to their respective terms. External articles and
+third-party software distributions are not included.
+
+janahesse580 directed the project and authorized release. OpenAI Codex
+performed substantial mathematical work, literature research, coding,
+internal checks and drafting. This work has not been peer reviewed.

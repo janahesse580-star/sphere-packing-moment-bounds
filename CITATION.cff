@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: Please cite the preprint and the version of the accompanying computational materials that you used.
+type: software
+title: Exponential lower bounds on multipoint and Lasserre relaxations for Euclidean sphere packing
+authors:
+- name: janahesse580
+version: 1.0.0
+date-released: '2026-12-27'
+repository-code: https://github.com/janahesse580-star/sphere-packing-moment-bounds
+url: https://github.com/janahesse580-star/sphere-packing-moment-bounds/releases/tag/v1.0.0
+license:
+- Apache-2.0
+- CC-BY-4.0
+keywords:
+- sphere packing
+- semidefinite programming
+- Lasserre hierarchy
+- multipoint bounds
+- correlation measures
+- high dimensions
+doi: 10.5281/zenodo.25690919
+identifiers:
+- type: doi
+  value: 10.5281/zenodo.25690919
+  description: Version 1.0.0 of the preprint and computational materials
+preferred-citation:
+  type: article
+  title: Exponential lower bounds on multipoint and Lasserre relaxations for Euclidean sphere packing
+  authors:
+  - name: janahesse580
+  year: 2026
+  url: https://github.com/janahesse580-star/sphere-packing-moment-bounds/releases/tag/v1.0.0
+  status: preprint
+  doi: 10.5281/zenodo.25690919
